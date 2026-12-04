@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Multipass / VM
+*.qcow2
+*.img
+multipass/
+
+# Lab scratch (your own notes, exports, local test runs)
+scratch/
+
+# Backups produced while doing the labs
+backups/
+*.tar.gz

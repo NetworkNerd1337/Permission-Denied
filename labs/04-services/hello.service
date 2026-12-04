@@ -1,0 +1,10 @@
+[Unit]
+Description=Labbox hello web service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /srv/www/hello.py /srv/www 8080
+
+[Install]
+WantedBy=multi-user.target
