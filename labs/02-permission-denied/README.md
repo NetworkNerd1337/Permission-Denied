@@ -32,7 +32,7 @@ sudo bash ~/permission-denied/labs/02-permission-denied/setup.sh
 Example output:
 
 ```
-created /srv/shared/notes.txt (owner root, mode 700)
+created /srv/shared (owner root, mode 700) with notes.txt inside (owner root, mode 644)
 ```
 
 That is the whole fault, in one line: a shared folder
@@ -52,7 +52,7 @@ Example output:
 
 ```
 drwx------ 2 root root 4096 Dec  3 23:50 /srv/shared
--rw-r--r-- 1 root root 42 Dec  3 23:50 /srv/shared/notes.txt
+-rw-r--r-- 1 root root 11 Dec  3 23:50 /srv/shared/notes.txt
 uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),27(sudo)
 ```
 
@@ -141,11 +141,13 @@ bob:x:1002:1002::/home/bob:/bin/bash
 
 ### 5. Give the folder to the team
 
-Two commands — the group, then the mode:
+Three commands — the group for the folder and the notes
+file, the mode for the folder, the mode for the file:
 
 ```bash
-sudo chgrp team /srv/shared
+sudo chgrp team /srv/shared /srv/shared/notes.txt
 sudo chmod 2770 /srv/shared
+sudo chmod 664 /srv/shared/notes.txt
 ```
 
 `2770` means: owner `rwx`, group `rwx`, others nothing
@@ -153,7 +155,12 @@ sudo chmod 2770 /srv/shared
 every new file in the folder inherit the folder's group
 instead of the creator's group. Without it, alice's files
 would come out owned by group `alice`, and bob could not
-edit them even though the folder is shared.
+edit them even though the folder is shared. The file gets
+`664` for the same reason the folder gets a group: the
+notes file is the team's file, and a shared folder with
+a notes file nobody on the team can write to is still
+broken — fixing only the folder is the most common
+half-fix in this lab.
 
 Verify:
 
@@ -222,12 +229,13 @@ ls -l /srv/shared/
 Example output:
 
 ```
--rw-r--r-- 1 root root   42 Dec  3 23:50 notes.txt
+-rw-rw-r-- 1 root team 28 Dec  3 23:50 notes.txt
 ```
 
-(The `notes.txt` line is the file alice appended to.
-New files alice creates here will show group `team`,
-thanks to the setgid bit — check with
+(The `notes.txt` line is the file alice appended to —
+11 bytes of seed text plus her 17-byte line. New files
+alice creates here will show group `team`, thanks to the
+setgid bit — check with
 `sudo -u alice touch /srv/shared/alice-file` and
 `ls -l`.)
 

@@ -91,6 +91,8 @@ jobs:
           echo "verify.sh correctly failed on the broken permissions."
           sudo chgrp ci-team /tmp/lab02-drill/shared
           sudo chmod 2770 /tmp/lab02-drill/shared
+          sudo chgrp ci-team /tmp/lab02-drill/shared/notes.txt
+          sudo chmod 664 /tmp/lab02-drill/shared/notes.txt
           sudo usermod -aG ci-team ci-alice
           sudo usermod -aG ci-team ci-bob
           sudo bash labs/02-permission-denied/verify.sh /tmp/lab02-drill ci-team

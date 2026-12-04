@@ -18,4 +18,4 @@ chown root:root "$ROOT/shared" "$ROOT/shared/notes.txt"
 chmod 700 "$ROOT/shared"
 chmod 644 "$ROOT/shared/notes.txt"
 
-echo "created $ROOT/shared/notes.txt (owner root, mode 700)"
+echo "created $ROOT/shared (owner root, mode 700) with notes.txt inside (owner root, mode 644)"

@@ -52,20 +52,27 @@ observed output or explicitly labelled as an example.
   `q4-budget.csv` is findable by name; 3 `.txt` files;
   `big.bin` is the only file over 1 MB; `du -sh` reports
   5.1M — the number the README quotes.
-- **Lab 02 drill: 4 of 5 checks pass live.** `setup.sh`
-  creates `/srv/shared` root:root mode 700; after the
+- **Lab 02 drill: pass.** `setup.sh`
+  creates `/srv/shared` root:root mode 700 with
+  `notes.txt` root:root mode 644 inside; after the
   lab's fix, `stat` confirms group `team` and mode 2770,
   `getent` confirms the group members, and `verify.sh`
-  passes 4/5. The 5th check (a team member actually
-  reading/writing the folder) fails in this sandbox only:
-  the sandbox maps UIDs through a user namespace, so
-  group-based access does not work here even when the
-  ownership and mode are correct. Proven on both the
-  `/tmp` (tmpfs) and home filesystems, and with a
-  `unshare -Urm` experiment (chown to an unmapped gid
-  returns "Invalid argument"). The check is correct and
-  is exercised by the CI Lab 02 drill on a normal GitHub
-  runner.
+  passes 5/5 live in this sandbox (the member-write
+  probe creates a new file, which the directory's group
+  write allows). **CI caught a real bug on the first
+  push (2026-12-03):** the CI drill's `sudo -u ci-alice
+  ... >> shared/notes.txt` append failed with
+  "Permission denied" — and so would the README's own
+  step 7 — because fixing the *directory* never changed
+  the *file*: `notes.txt` stayed root:root 644, so no
+  team member could write to it. Fix: the lab's step 5
+  now also runs `chgrp team` + `chmod 664` on
+  `notes.txt` (and the CI drill mirrors it), the
+  setup.sh echo and the README's example outputs were
+  corrected to the real values (file is 11 bytes, not
+  42; echo named the file's mode as the folder's), and
+  the full drill was re-run live here: verify 1/5 on
+  broken, 5/5 on fixed, append as ci-alice succeeds.
 - **Lab 03 drill: pass.** `runaway.sh start` launches
   `yes` (observed at 98% CPU, matching the README's
   "~99%"); `pgrep -x yes` finds it; `runaway.sh stop`
