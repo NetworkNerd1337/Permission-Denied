@@ -79,7 +79,17 @@ observed output or explicitly labelled as an example.
   kills it; `pgrep` then finds nothing.
 - **Lab 04 drill: pass.** `hello.py` serves the test
   page on `127.0.0.1:8080` → HTTP 200 with the expected
-  body. Both unit files parse (see pytest above).
+  body. Both unit files parse (see pytest above). **CI
+  caught a second real bug on the next run (2026-12-03):**
+  the drill curled `127.0.0.1:8080` immediately after
+  `systemctl start`, and got "Connection refused" even
+  though `is-active` read `active` — `systemctl start`
+  returns as soon as the process is forked, before
+  Python has bound the port. The README already teaches
+  a `sleep` before checking; the drill now waits for the
+  port with a 30-second poll instead, and the same poll
+  was added to the capstone drill after `enable --now`
+  and after `fix-it.sh` restarts the service.
 - **Lab 05 drill: pass.** With the default loopback bind,
   `curl` to `127.0.0.1:8080` returns 200 and `curl` to the
   host IP returns `000` — the bind fault, demonstrated

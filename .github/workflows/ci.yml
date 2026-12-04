@@ -129,6 +129,15 @@ jobs:
           sudo systemctl daemon-reload
           sudo systemctl start hello.service
           test "$(systemctl is-active hello.service)" = "active"
+          # systemctl start returns as soon as the process is
+          # forked — the README teaches a sleep before
+          # checking, and the drill waits for the port the
+          # same way instead of curling into a not-yet-bound
+          # socket.
+          for _ in $(seq 1 30); do
+            curl -fsS --max-time 1 http://127.0.0.1:8080/ >/dev/null 2>&1 && break
+            sleep 1
+          done
           curl -fsS http://127.0.0.1:8080/ | grep -q "hello from labbox"
           sudo systemctl enable hello.service
           sudo systemctl disable --now hello.service
@@ -191,6 +200,12 @@ jobs:
           sudo systemctl daemon-reload
           sudo systemctl enable --now hello.service
           echo "30 2 * * * $HOME/bin/backup.sh >> $HOME/backups/backup.log 2>&1" | crontab -
+          # Same startup race as the Lab 04 drill: the
+          # service needs a moment before the port answers.
+          for _ in $(seq 1 30); do
+            curl -fsS --max-time 1 http://127.0.0.1:8080/ >/dev/null 2>&1 && break
+            sleep 1
+          done
           sudo bash labs/capstone/verify.sh "$ROOT"
           echo "verify.sh passed on the fixed box."
           sudo JUNK_SIZE_MB=200 bash labs/capstone/break-it.sh "$ROOT"
@@ -200,6 +215,12 @@ jobs:
           fi
           echo "verify.sh correctly failed on the broken box."
           sudo bash labs/capstone/fix-it.sh "$ROOT"
+          # fix-it.sh restarts the service — wait for the
+          # port again before the final verify.
+          for _ in $(seq 1 30); do
+            curl -fsS --max-time 1 http://127.0.0.1:8080/ >/dev/null 2>&1 && break
+            sleep 1
+          done
           sudo bash labs/capstone/verify.sh "$ROOT"
           echo "verify.sh passed on the fixed box again."
           sudo systemctl disable --now hello.service || true
