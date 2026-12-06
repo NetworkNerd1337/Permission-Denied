@@ -7,8 +7,8 @@ fault the labs deliberately create.
 ## Setup
 
 - **`snap install multipass` says snapd is missing**
-  (non-Ubuntu Linux): install `snapd` first — see the
-  Snap Store docs for your distribution — then retry.
+  (non-Ubuntu Linux): install `snapd` first (see the
+  Snap Store docs for your distribution) then retry.
 - **`multipass launch` fails with a virtualization
   error:** on Windows, enable Virtual Machine Platform
   and reboot. On macOS, you need macOS 14 or later. On
@@ -39,7 +39,7 @@ fault the labs deliberately create.
 ## Processes
 
 - **`kill` says "No such process":** the PID is already
-  gone — maybe you killed it, or it exited. Run
+  gone, maybe you killed it, or it exited. Run
   `pgrep -a yes` again to see what is actually there.
 - **`pgrep` finds `yes` but `kill` does nothing:** you
   may be killing the wrong PID. `pgrep -a` shows the
@@ -53,7 +53,7 @@ fault the labs deliberately create.
 - **Still `failed` after the fix:** did you run
   `daemon-reload`? Did you copy the *fixed* unit file
   over the broken one? `systemctl status` shows the
-  loaded path — check it matches.
+  loaded path, check it matches.
 - **`curl` says connection refused:** the service is
   not listening. `systemctl status` first, then
   `journalctl -u hello.service -n 20`. The answer is
@@ -66,7 +66,7 @@ fault the labs deliberately create.
 
 - **Still `000` from the laptop after the fix:** did
   you `daemon-reload` and `restart`? `ss` shows the
-  truth — if it still says `127.0.0.1:8080`, the old
+  truth, if it still says `127.0.0.1:8080`, the old
   unit is still loaded.
 - **`ufw delete deny 8080/tcp` says the rule does not
   exist:** the rule may be numbered, or already
@@ -75,7 +75,7 @@ fault the labs deliberately create.
 - **`curl` to the VM IP works from the VM but not from
   the laptop:** that is a host-side firewall or
   Multipass networking issue, not the VM's. Check the
-  VM's address with `multipass list` — Multipass
+  VM's address with `multipass list`, Multipass
   assigns a new address if the VM restarts.
 
 ## Scripting and cron
@@ -87,7 +87,7 @@ fault the labs deliberately create.
 - **The backup job never runs:** check the log at
   `~/backups/backup.log` first. Then check the cron
   daemon is running: `systemctl status cron`. Then
-  check the path in the crontab line — a relative path
+  check the path in the crontab line; a relative path
   is the usual cause.
 - **The proof job never fires:** cron runs on minute
   boundaries. `sleep 75` covers one boundary, but if

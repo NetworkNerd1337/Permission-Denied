@@ -33,7 +33,7 @@ jobs:
           import glob, sys, yaml
           bad = []
           # The ** glob skips hidden directories, so .github needs its
-          # own pattern — otherwise the workflow files themselves are
+          # own pattern, otherwise the workflow files themselves are
           # never validated.
           patterns = ['**/*.yml', '**/*.yaml',
                       '.github/**/*.yml', '.github/**/*.yaml']
@@ -70,7 +70,7 @@ jobs:
         run: |
           python3 -m pytest tests/ -v
 
-      - name: Lab 01 drill — file exercises in a temp tree
+      - name: Lab 01 drill, file exercises in a temp tree
         run: |
           bash labs/01-moving-around/setup.sh /tmp/lab01-drill
           test -f /tmp/lab01-drill/field-notes/2026/december/report.txt
@@ -78,14 +78,14 @@ jobs:
           test "$(du -sh /tmp/lab01-drill/field-notes | cut -f1)" != ""
           rm -rf /tmp/lab01-drill
 
-      - name: Lab 02 drill — real users, group, permissions
+      - name: Lab 02 drill, real users, group, permissions
         run: |
           sudo groupadd ci-team
           sudo useradd -m -s /bin/bash ci-alice
           sudo useradd -m -s /bin/bash ci-bob
           sudo bash labs/02-permission-denied/setup.sh /tmp/lab02-drill
           if sudo bash labs/02-permission-denied/verify.sh /tmp/lab02-drill ci-team; then
-            echo "verify.sh passed on the broken permissions — it should have failed."
+            echo "verify.sh passed on the broken permissions, it should have failed."
             exit 1
           fi
           echo "verify.sh correctly failed on the broken permissions."
@@ -102,7 +102,7 @@ jobs:
           sudo groupdel ci-team
           sudo rm -rf /tmp/lab02-drill
 
-      - name: Lab 03 drill — runaway process, kill it
+      - name: Lab 03 drill, runaway process, kill it
         run: |
           bash labs/03-processes/runaway.sh start
           sleep 1
@@ -115,7 +115,7 @@ jobs:
           fi
           echo "runaway process stopped."
 
-      - name: Lab 04 drill — broken unit fails, fixed unit runs
+      - name: Lab 04 drill, broken unit fails, fixed unit runs
         run: |
           sudo cp labs/04-services/hello.service /etc/systemd/system/hello.service
           sudo systemctl daemon-reload
@@ -130,7 +130,7 @@ jobs:
           sudo systemctl start hello.service
           test "$(systemctl is-active hello.service)" = "active"
           # systemctl start returns as soon as the process is
-          # forked — the README teaches a sleep before
+          # forked, the README teaches a sleep before
           # checking, and the drill waits for the port the
           # same way instead of curling into a not-yet-bound
           # socket.
@@ -145,7 +145,7 @@ jobs:
           sudo rm -rf /srv/www
           sudo systemctl daemon-reload
 
-      - name: Lab 05 drill — loopback bind, curl by layer
+      - name: Lab 05 drill, loopback bind, curl by layer
         run: |
           mkdir -p /tmp/lab05-drill/www && echo '<h1>hello from labbox</h1>' > /tmp/lab05-drill/www/index.html
           python3 labs/04-services/hello.py /tmp/lab05-drill/www 8080 &
@@ -154,7 +154,7 @@ jobs:
           curl -fsS http://127.0.0.1:8080/ | grep -q "hello from labbox"
           HOSTIP=$(hostname -I | awk '{print $1}')
           if curl -fsS --max-time 3 "http://$HOSTIP:8080/" >/dev/null 2>&1; then
-            echo "unexpectedly reachable on $HOSTIP — expected connection refused"
+            echo "unexpectedly reachable on $HOSTIP, expected connection refused"
             kill $SRV
             exit 1
           fi
@@ -162,7 +162,7 @@ jobs:
           kill $SRV
           rm -rf /tmp/lab05-drill
 
-      - name: Lab 06 drill — backup script, rotation, cron install
+      - name: Lab 06 drill, backup script, rotation, cron install
         run: |
           mkdir -p /tmp/lab06-drill/src /tmp/lab06-drill/backups
           echo "data" > /tmp/lab06-drill/src/notes.txt
@@ -180,7 +180,7 @@ jobs:
           crontab -r
           rm -rf /tmp/lab06-drill /tmp/lab06-cron
 
-      - name: Capstone drill — verify passes on fixed, fails on broken, passes on fixed again
+      - name: Capstone drill, verify passes on fixed, fails on broken, passes on fixed again
         run: |
           # Build the fixed state first (Labs 02, 04, 06), prove
           # verify.sh passes, then break the box, prove verify.sh
@@ -210,12 +210,12 @@ jobs:
           echo "verify.sh passed on the fixed box."
           sudo JUNK_SIZE_MB=200 bash labs/capstone/break-it.sh "$ROOT"
           if sudo bash labs/capstone/verify.sh "$ROOT"; then
-            echo "verify.sh passed on a broken box — it should have failed."
+            echo "verify.sh passed on a broken box, it should have failed."
             exit 1
           fi
           echo "verify.sh correctly failed on the broken box."
           sudo bash labs/capstone/fix-it.sh "$ROOT"
-          # fix-it.sh restarts the service — wait for the
+          # fix-it.sh restarts the service, wait for the
           # port again before the final verify.
           for _ in $(seq 1 30); do
             curl -fsS --max-time 1 http://127.0.0.1:8080/ >/dev/null 2>&1 && break

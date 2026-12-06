@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# runaway.sh — start/stop the Lab 03 runaway process.
+# runaway.sh, start/stop the Lab 03 runaway process.
 #
 # Usage: bash runaway.sh start|stop|status
 # start launches `yes` in the background (one whole CPU,
@@ -24,7 +24,7 @@ cmd_start() {
 
 cmd_stop() {
     if [ ! -f "$PID_FILE" ]; then
-        echo "no runaway PID file — nothing to stop"
+        echo "no runaway PID file, nothing to stop"
         exit 0
     fi
     pid="$(cat "$PID_FILE")"

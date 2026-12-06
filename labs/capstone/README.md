@@ -1,12 +1,12 @@
-# Capstone — The Box Won't Come Back
+# Capstone: The Box Won't Come Back
 
 ## The scenario
 
 Monday morning. The team cannot open the shared folder,
 the hello page is down, and nobody's backup ran last
 night. One fault would be a bad morning. This is five
-at once — and they are all faults you have already fixed,
-one at a time, in Labs 01–06.
+at once, and they are all faults you have already fixed,
+one at a time, in Labs 01 to 06.
 
 Your job: diagnose every fault, fix every fault, prove
 every fix, and write it up. No step-by-step instructions
@@ -14,7 +14,7 @@ this time. The labs are your reference.
 
 ## Prerequisites
 
-- Labs 00–06 done, in order. The capstone assumes the
+- Labs 00 to 06 done, in order. The capstone assumes the
   fixed state from each lab: `/srv/shared` shared with
   the `team` group, `hello.service` running and enabled,
   port 8080 reachable from your laptop, and a 02:30
@@ -41,7 +41,7 @@ broken: 5 faults injected
 
 Five faults, five labs. The order above is the order
 they were injected, not the order you should fix them
-in — and not the order you will find them in.
+in, and not the order you will find them in.
 
 ### 2. Diagnose, one symptom at a time
 
@@ -69,14 +69,14 @@ Fix the faults in whatever order makes sense. Two
 suggestions from experience:
 
 - Fix the disk first. A full disk makes everything
-  else behave strangely — services fail to write logs,
-  backups fail to create archives — and a half-fixed
+  else behave strangely (services fail to write logs,
+  backups fail to create archives) and a half-fixed
   box on a full disk will lie to you about the rest.
 - Prove each fix as you go, with the same command
   that proved the fault. "I think I fixed it" is not
   a fix; a command that prints the right answer is.
 
-If you get stuck, `fix-it.sh` is the answer key — it
+If you get stuck, `fix-it.sh` is the answer key; it
 applies the five fixes. Try it yourself first; the
 point of the capstone is the diagnosing, not the
 typing.
@@ -100,7 +100,7 @@ PASS: the backup cron job is scheduled
 ```
 
 A `SKIP` on the firewall line means `ufw` is not
-usable in the environment you are running in — on the
+usable in the environment you are running in, on the
 real VM it will be a PASS or a FAIL, never a SKIP.
 
 ### 5. Write the incident report
@@ -119,7 +119,7 @@ one that hides the mistakes.
       returns `200`.
 - [ ] `sudo -u alice cat /srv/shared/notes.txt` works.
 - [ ] `crontab -l` shows the 02:30 backup job.
-- [ ] The incident report is filled in — all five
+- [ ] The incident report is filled in; all five
       faults, each with a cause and a fix.
 - [ ] You can explain, without notes, how you found
       each fault: which command, what it showed.
@@ -131,11 +131,11 @@ whole series was building toward: sit down at a Linux
 box that is broken in several ways at once, work out
 what is wrong by looking instead of guessing, fix it,
 and prove it. Permissions, processes, services,
-networking, disk, and automation — that is most of what
+networking, disk, and automation; that is most of what
 a broken Linux box ever is.
 
 ## Next
 
 You are done with the labs. What comes next is in the
-[Roadmap](../../ROADMAP.md) — and, more importantly, in
+[Roadmap](../../ROADMAP.md): and, more importantly, in
 whatever box breaks next at work.

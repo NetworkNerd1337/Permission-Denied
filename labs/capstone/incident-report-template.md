@@ -1,4 +1,4 @@
-# Incident Report — The Box Won't Come Back
+# Incident Report: The Box Won't Come Back
 
 **Date:**
 **Reported by:**
@@ -30,27 +30,27 @@
 
 <!-- One per fault. Five faults, five causes. -->
 
-### Fault 1 — Shared folder
+### Fault 1: Shared folder
 
 - **Cause:**
 - **Fix:**
 
-### Fault 2 — Service down
+### Fault 2: Service down
 
 - **Cause:**
 - **Fix:**
 
-### Fault 3 — Disk full
+### Fault 3: Disk full
 
 - **Cause:**
 - **Fix:**
 
-### Fault 4 — Firewall
+### Fault 4: Firewall
 
 - **Cause:**
 - **Fix:**
 
-### Fault 5 — Backup not running
+### Fault 5: Backup not running
 
 - **Cause:**
 - **Fix:**

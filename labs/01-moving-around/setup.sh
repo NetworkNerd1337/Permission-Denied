@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup.sh — build the Lab 01 practice tree.
+# setup.sh, build the Lab 01 practice tree.
 #
 # Usage: bash setup.sh [PARENT]
 # PARENT defaults to $HOME. Creates a small, deliberately

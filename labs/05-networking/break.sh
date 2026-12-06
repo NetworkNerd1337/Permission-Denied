@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# break.sh — break the Lab 05 network path (two faults).
+# break.sh, break the Lab 05 network path (two faults).
 #
 # Usage: sudo bash break.sh
 # Run INSIDE the VM, after Lab 04. Faults:
@@ -34,7 +34,7 @@ systemctl restart hello.service
 if ufw --force enable >/dev/null 2>&1; then
     ufw deny 8080/tcp >/dev/null 2>&1 || echo "note: ufw deny rule could not be added"
 else
-    echo "note: ufw could not be enabled here — firewall fault skipped"
+    echo "note: ufw could not be enabled here, firewall fault skipped"
 fi
 
 echo "broken: hello.service is bound to 127.0.0.1 and ufw denies 8080/tcp"

@@ -1,7 +1,7 @@
-# Lab 02 — Permission Denied
+# Lab 02: Permission Denied
 
 Fix a shared folder nobody can read or write. By the end
-you will know how Unix permissions actually work —
+you will know how Unix permissions actually work,
 owner, group, and others; `chmod`, `chown`, and `chgrp`;
 `umask`; users and groups; and `sudo`.
 
@@ -19,7 +19,7 @@ ls -ld /srv/shared
 drwx------ 2 root root 4096 Dec  3 23:50 /srv/shared
 ```
 
-`rwx` for root, nothing for anyone else — and you are
+`rwx` for root, nothing for anyone else, and you are
 not root. `cat /srv/shared/notes.txt` answers
 `Permission denied`.
 
@@ -35,12 +35,12 @@ sudo usermod -aG team alice
 sudo usermod -aG team bob
 ```
 
-- `2770` is owner `rwx`, group `rwx`, others nothing —
+- `2770` is owner `rwx`, group `rwx`, others nothing,
   and the leading `2` is the setgid bit, so new files in
   the folder inherit the folder's group instead of the
   creator's group.
 - `usermod -aG` **appends** to the group list. Without
-  `-a`, `usermod -G` *replaces* it — a classic way to
+  `-a`, `usermod -G` *replaces* it; a classic way to
   lock someone out of every group they were in.
 - Group membership is picked up at login. A fresh
   `sudo -u alice` works right away; an already-open
@@ -67,4 +67,4 @@ Full lab, with `namei -l`, the `sudo -l` discussion,
 and the troubleshooting list:
 [lab README](../../labs/02-permission-denied).
 
-Next: [Lab 03 — Processes](Lab-03-Processes)
+Next: [Lab 03: Processes](Lab-03-Processes)

@@ -21,7 +21,7 @@ change should make a learner's hands-on time better.
    teach it in the step or move the lab later.
 6. **Pin versions.** Multipass, the Ubuntu image, and any
    tool version a lab depends on must be pinned and dated
-   in the README and in `VERIFICATION.md`.
+   in the README.
 
 ## How to propose a change
 
@@ -36,12 +36,12 @@ change should make a learner's hands-on time better.
 ## Repo layout
 
 - `labs/00-setup` … `labs/06-scripting-and-automation`,
-  `labs/capstone` — one directory per lab, each with a
+  `labs/capstone`, one directory per lab, each with a
   README and the scripts that lab uses.
-- `tools/` — helpers for resetting the box and checking a
+- `tools/`: helpers for resetting the box and checking a
   lab from the host.
-- `tests/` — pytest checks (wiki links, lab structure).
-- `docs/wiki/` — the wiki source of truth, published to
+- `tests/`: pytest checks (wiki links, lab structure).
+- `docs/wiki/`: the wiki source of truth, published to
   the GitHub wiki on every push to `main`.
 
 ## Style

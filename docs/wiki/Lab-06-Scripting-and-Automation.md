@@ -1,9 +1,9 @@
-# Lab 06 — Scripting and Automation
+# Lab 06: Scripting and Automation
 
 Write a small script that does something useful on its
 own, make it executable, schedule it with `cron`, and
 prove it ran. A backup that nobody has ever tested is
-not a backup — it is a hope.
+not a backup, it is a hope.
 
 All work happens **inside the VM** (`multipass shell
 labbox`).
@@ -42,7 +42,7 @@ you write from now on: exit on any error, on an unset
 variable, and on any failure inside a pipeline.
 
 A finished copy is in the repo at
-`labs/06-scripting-and-automation/backup.sh` — write
+`labs/06-scripting-and-automation/backup.sh`, write
 your own first, then compare.
 
 ## Prove you can restore it
@@ -65,7 +65,7 @@ crontab -l
 ```
 
 `30 2 * * *` is 02:30 every day. The `>>` appends the
-script's output to `backup.log` — a cron job that logs
+script's output to `backup.log`; a cron job that logs
 nowhere is a cron job you cannot debug.
 
 Prove the schedule works without waiting until 02:30:
@@ -76,7 +76,7 @@ apart, then remove it.
 ## Two cron gotchas
 
 - **Cron runs with a minimal environment.** Use
-  absolute paths everywhere — in the crontab line and
+  absolute paths everywhere, in the crontab line and
   inside the script.
 - **Cron runs as the user who owns the crontab.** The
   backup job runs as `ubuntu`, so it can read

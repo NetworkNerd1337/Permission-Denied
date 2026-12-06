@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# break-it.sh — break the capstone box (five faults).
+# break-it.sh, break the capstone box (five faults).
 #
 # Usage: sudo bash break-it.sh [ROOT]
 # ROOT defaults to "" (the real filesystem). In CI the
@@ -29,7 +29,7 @@ if [ -d "$SHARED" ]; then
     chown root:root "$SHARED"
     chmod 700 "$SHARED"
 else
-    echo "note: $SHARED does not exist here — permissions fault skipped"
+    echo "note: $SHARED does not exist here, permissions fault skipped"
 fi
 
 # Fault 2: service points at a file that does not exist.
@@ -49,7 +49,7 @@ EOF
     systemctl daemon-reload 2>/dev/null || true
     systemctl restart hello.service 2>/dev/null || true
 else
-    echo "note: no hello.service unit here — service fault skipped"
+    echo "note: no hello.service unit here, service fault skipped"
 fi
 
 # Fault 3: a runaway log fills the disk.
@@ -61,7 +61,7 @@ fallocate -l "${JUNK_SIZE_MB}M" "$LOGDIR/junk.log" 2>/dev/null \
 if ufw --force enable >/dev/null 2>&1; then
     ufw deny 8080/tcp >/dev/null 2>&1 || echo "note: ufw deny rule could not be added"
 else
-    echo "note: ufw could not be enabled here — firewall fault skipped"
+    echo "note: ufw could not be enabled here, firewall fault skipped"
 fi
 
 # Fault 5: the backup cron job is gone.
@@ -69,7 +69,7 @@ if crontab -u "$CRON_USER" -l >/dev/null 2>&1; then
     crontab -u "$CRON_USER" -l 2>/dev/null | grep -v backup.sh | crontab -u "$CRON_USER" - 2>/dev/null \
         || echo "note: crontab could not be updated here"
 else
-    echo "note: no crontab for $CRON_USER here — cron fault skipped"
+    echo "note: no crontab for $CRON_USER here, cron fault skipped"
 fi
 
 echo "broken: 5 faults injected"

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# reset-box.sh — delete labbox and rebuild it from scratch.
+# reset-box.sh, delete labbox and rebuild it from scratch.
 #
 # Usage: bash tools/reset-box.sh
 # Run on your LAPTOP (the host), from anywhere in this repo.
 # Deletes the labbox VM and launches a fresh one exactly as
 # Lab 00 does, then remounts this repo into it. All lab
-# progress inside the VM is lost — that is the point.
+# progress inside the VM is lost, that is the point.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"

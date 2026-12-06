@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# backup.sh — back up one directory into a dated tarball.
+# backup.sh, back up one directory into a dated tarball.
 #
 # Usage: backup.sh [SRC] [DEST]
 # SRC defaults to /srv/shared, DEST to $HOME/backups.

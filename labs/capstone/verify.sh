@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verify.sh — check the capstone box is fixed.
+# verify.sh, check the capstone box is fixed.
 #
 # Usage: sudo bash verify.sh [ROOT]
 # ROOT defaults to "" (the real filesystem). Prints

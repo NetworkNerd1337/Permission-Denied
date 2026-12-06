@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check-layers.sh — diagnose hello.service by layer.
+# check-layers.sh, diagnose hello.service by layer.
 #
 # Usage: sudo bash check-layers.sh
 # Read-only: prints what it finds at each layer and

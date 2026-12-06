@@ -1,4 +1,4 @@
-# Lab 04 — Services
+# Lab 04: Services
 
 Learn how Linux runs things in the background with
 systemd: read a service's status, find why it will not
@@ -18,7 +18,7 @@ sudo systemctl status hello.service --no-pager
 ```
 
 `Active: failed (Result: exit-code)`, `status=2`,
-`Duration: 41ms` — it died almost immediately, which
+`Duration: 41ms`, it died almost immediately, which
 means it failed to start at all, not under load.
 
 ## Find the cause
@@ -54,7 +54,7 @@ curl -s http://127.0.0.1:8080/
 ```
 
 The fixed unit also adds `Restart=on-failure`, and binds
-`0.0.0.0` — what that means is Lab 05's whole lesson.
+`0.0.0.0`, what that means is Lab 05's whole lesson.
 
 ## The commands you will use forever
 
@@ -76,4 +76,4 @@ Full lab, with the unit file explained section by
 section:
 [lab README](../../labs/04-services).
 
-Next: [Lab 05 — Networking](Lab-05-Networking)
+Next: [Lab 05: Networking](Lab-05-Networking)

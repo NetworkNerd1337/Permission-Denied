@@ -1,7 +1,7 @@
-# Lab 05 — Networking
+# Lab 05: Networking
 
 Learn to diagnose a network problem by layer. The
-service is running — Lab 04 proved it — but from your
+service is running (Lab 04 proved it) but from your
 laptop you cannot reach it. Something between "the
 process is up" and "the page loads" is lying.
 
@@ -21,21 +21,21 @@ loopback only, and the firewall denies the port.
 Work down this list in order and stop at the first layer
 that fails:
 
-1. **Process** — `systemctl is-active hello.service` /
+1. **Process**: `systemctl is-active hello.service` /
    `pgrep -af hello.py`. Is it running at all?
-2. **Listen** — `sudo ss -tlnp | grep 8080`. Is it
+2. **Listen**: `sudo ss -tlnp | grep 8080`. Is it
    listening, and on which address? `127.0.0.1:8080`
    answers only on the same machine; `0.0.0.0:8080`
    answers on every interface.
-3. **Local** — `curl http://127.0.0.1:8080/`. Does it
+3. **Local**: `curl http://127.0.0.1:8080/`. Does it
    answer itself? (200 here, `000` on the VM's real
    address, confirms the bind fault.)
-4. **Remote** — `curl http://<vm-ip>:8080/` from your
+4. **Remote**: `curl http://<vm-ip>:8080/` from your
    laptop. Does it answer on its real address?
-5. **Firewall** — `sudo ufw status`. Is something
+5. **Firewall**: `sudo ufw status`. Is something
    denying the port? (`8080/tcp DENY Anywhere` is the
    second fault.)
-6. **DNS** — `getent hosts hello.labbox`. Does the name
+6. **DNS**: `getent hosts hello.labbox`. Does the name
    resolve? (Only if you are using a name. When a name
    fails and the IP works, the fault is DNS, not the
    service.)
@@ -68,4 +68,4 @@ Full lab, with the `ss` line read field by field and the
 troubleshooting list:
 [lab README](../../labs/05-networking).
 
-Next: [Lab 06 — Scripting and Automation](Lab-06-Scripting-and-Automation)
+Next: [Lab 06: Scripting and Automation](Lab-06-Scripting-and-Automation)

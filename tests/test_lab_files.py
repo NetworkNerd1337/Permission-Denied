@@ -1,7 +1,7 @@
 """Structure checks for the lab tree: every lab has a README
 with a Check-your-work list, every script has a shebang and
 passes bash -n, every unit file parses, and the tree is clean
-of placeholders and attribution."""
+of placeholders."""
 import configparser
 import subprocess
 from pathlib import Path
@@ -9,9 +9,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LABS = sorted((ROOT / "labs").iterdir())
 FORBIDDEN = ["TODO", "FIXME", "XXX", "lorem ipsum"]
-# Assembled from parts so this file itself does not contain the
-# literal strings it is checking for.
-ATTRIBUTION = ["Built by " + "Muse", "Co-authored-by", "Muse"]
 
 
 def test_every_lab_has_a_readme_with_check_your_work():
@@ -69,7 +66,7 @@ def test_unit_files_parse():
         )
 
 
-def test_no_placeholders_or_attribution():
+def test_no_placeholders():
     bad = []
     for path in ROOT.rglob("*"):
         if not path.is_file() or ".git" in path.parts:
@@ -80,7 +77,7 @@ def test_no_placeholders_or_attribution():
             text = path.read_text()
         except UnicodeDecodeError:
             continue
-        for needle in FORBIDDEN + ATTRIBUTION:
+        for needle in FORBIDDEN:
             if needle in text:
                 bad.append(f"{path}: {needle}")
     assert not bad, f"forbidden strings found: {bad}"

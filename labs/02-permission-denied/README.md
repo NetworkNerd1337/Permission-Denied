@@ -1,11 +1,11 @@
-# Lab 02 — Permission Denied
+# Lab 02: Permission Denied
 
 ## Objective
 
 Fix a shared folder nobody can read or write. By the end
-you will know how Unix permissions actually work — owner,
+you will know how Unix permissions actually work, owner,
 group, and others; `chmod`, `chown`, and `chgrp`;
-`umask`; users and groups; and `sudo` — because you will
+`umask`; users and groups; and `sudo`, because you will
 have diagnosed each piece by breaking it first.
 
 All work in this lab happens **inside the VM**. Shell in
@@ -37,7 +37,7 @@ created /srv/shared (owner root, mode 700) with notes.txt inside (owner root, mo
 
 That is the whole fault, in one line: a shared folder
 owned by `root`, readable only by `root`. Nobody else on
-the box can use it — which is exactly the ticket you are
+the box can use it; which is exactly the ticket you are
 about to get: *"I can't open the team folder."*
 
 ### 2. Read the permissions
@@ -82,7 +82,7 @@ cat: /srv/shared/notes.txt: Permission denied
 ```
 
 That error is the name of this whole series. Get used to
-it — you are about to fix it about ten different ways.
+it, you are about to fix it about ten different ways.
 
 ### 3. See the whole path
 
@@ -104,7 +104,7 @@ drwx------ root root shared
 
 `namei -l` shows every component of the path. A folder
 can have perfect permissions and still be unreachable if
-one of its parents does not allow traversal — that is the
+one of its parents does not allow traversal; that is the
 most common "but I fixed the permissions!" mistake there
 is. Here the parents are fine; the fault is the folder
 itself.
@@ -121,7 +121,7 @@ sudo useradd -m -s /bin/bash bob
 ```
 
 (`-m` creates the home directory; `-s` sets the shell.
-No passwords are set — these are lab accounts, and they
+No passwords are set; these are lab accounts, and they
 log in with `sudo -u` below, not with passwords.)
 
 Check what you made:
@@ -141,7 +141,7 @@ bob:x:1002:1002::/home/bob:/bin/bash
 
 ### 5. Give the folder to the team
 
-Three commands — the group for the folder and the notes
+Three commands, the group for the folder and the notes
 file, the mode for the folder, the mode for the file:
 
 ```bash
@@ -151,7 +151,7 @@ sudo chmod 664 /srv/shared/notes.txt
 ```
 
 `2770` means: owner `rwx`, group `rwx`, others nothing
-— and the leading `2` is the setgid bit, which makes
+and the leading `2` is the setgid bit, which makes
 every new file in the folder inherit the folder's group
 instead of the creator's group. Without it, alice's files
 would come out owned by group `alice`, and bob could not
@@ -159,7 +159,7 @@ edit them even though the folder is shared. The file gets
 `664` for the same reason the folder gets a group: the
 notes file is the team's file, and a shared folder with
 a notes file nobody on the team can write to is still
-broken — fixing only the folder is the most common
+broken, fixing only the folder is the most common
 half-fix in this lab.
 
 Verify:
@@ -174,7 +174,7 @@ Example output:
 drwxrws--- 2 root team 4096 Dec  3 23:50 /srv/shared
 ```
 
-Note the `s` in the group's execute position — that is
+Note the `s` in the group's execute position; that is
 the setgid bit showing up.
 
 ### 6. Add the users to the group
@@ -192,7 +192,7 @@ uid=1001(alice) gid=1001(alice) groups=1001(alice),1001(team)
 ```
 
 `-aG` means append to the group list. Without `-a`,
-`usermod -G` *replaces* the whole list — a classic way
+`usermod -G` *replaces* the whole list; a classic way
 to lock someone out of every group they were in,
 including `sudo`.
 
@@ -232,10 +232,10 @@ Example output:
 -rw-rw-r-- 1 root team 28 Dec  3 23:50 notes.txt
 ```
 
-(The `notes.txt` line is the file alice appended to —
+(The `notes.txt` line is the file alice appended to,
 11 bytes of seed text plus her 17-byte line. New files
 alice creates here will show group `team`, thanks to the
-setgid bit — check with
+setgid bit, check with
 `sudo -u alice touch /srv/shared/alice-file` and
 `ls -l`.)
 
@@ -297,7 +297,7 @@ User ubuntu may run the following commands on labbox:
     (ALL : ALL) ALL
 ```
 
-That is full `sudo` — the Multipass default. It is
+That is full `sudo`; the Multipass default. It is
 convenient and dangerous in equal measure: `sudo rm -rf
 /srv/shared` would have deleted the folder you just
 fixed, no questions asked. The rule for the rest of the
@@ -343,15 +343,15 @@ PASS: a team member can write to /srv/shared
   to) can change a file's group.
 - **`usermod -G team alice` removed alice from `sudo`:**
   that is the `-a` lesson. Re-add with
-  `sudo usermod -aG sudo alice` — and note that you
+  `sudo usermod -aG sudo alice`, and note that you
   needed `sudo` to fix a `sudo` mistake, which is only
   possible because you still had it.
 - **You want to start over:** re-run `setup.sh`. It
   recreates the broken folder. (It does not delete the
-  users or the group — remove those yourself with
+  users or the group, remove those yourself with
   `sudo userdel -r alice` and `sudo groupdel team` if
   you want a fully clean slate.)
 
 ## Next
 
-[Lab 03 — Processes](../03-processes)
+[Lab 03: Processes](../03-processes)

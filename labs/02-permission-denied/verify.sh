@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verify.sh — check the Lab 02 shared folder is fixed.
+# verify.sh, check the Lab 02 shared folder is fixed.
 #
 # Usage: sudo bash verify.sh [ROOT] [GROUP]
 # ROOT defaults to /srv, GROUP defaults to team.

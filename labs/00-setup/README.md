@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 ## Objective
 
@@ -24,19 +24,19 @@ does.
 Multipass 1.17.2 is the current version (November 2026).
 Install it for your host OS:
 
-**Linux** — Multipass ships as a snap, and `snapd` is
+**Linux**: Multipass ships as a snap, and `snapd` is
 included in Ubuntu by default:
 
 ```bash
 sudo snap install multipass
 ```
 
-**macOS** — download the `.pkg` installer from
+**macOS**: download the `.pkg` installer from
 [multipass.run](https://multipass.run) and run it. You
 need an administrator account. macOS 14 Sonoma or later,
 Intel or Apple Silicon.
 
-**Windows** — download the `.msi` installer from
+**Windows**: download the `.msi` installer from
 [multipass.run](https://multipass.run) and run it. You
 need Windows 10 or 11 with the **Virtual Machine
 Platform** feature enabled (Settings → Apps → Optional
@@ -62,7 +62,7 @@ multipass find
 ```
 
 You will see a table like this (image versions change
-over time — the release names are what matter):
+over time, the release names are what matter):
 
 ```
 Image             Aliases                     Version          Description
@@ -108,7 +108,7 @@ Name                    State             IPv4             Image
 labbox                  Running           10.160.44.12     Ubuntu 24.04 LTS
 ```
 
-Your IPv4 address will be different — that is expected.
+Your IPv4 address will be different; that is expected.
 Note it down; Lab 05 uses it.
 
 ### 4. Shell into the box
@@ -134,7 +134,7 @@ Ubuntu 24.04 LTS
 Mem:            3923        214        3709
 ```
 
-(`free` numbers will differ on your box — the shape is
+(`free` numbers will differ on your box; the shape is
 what matters: about 4 GB of RAM, 2 CPUs.)
 
 ### 5. Get the lab files into the box
@@ -170,7 +170,7 @@ for example:
 multipass transfer labs/04-services/hello.py labbox:/tmp/hello.py
 ```
 
-The mount is the main path — the labs assume it.
+The mount is the main path; the labs assume it.
 
 ### 6. Prove it works
 
@@ -210,8 +210,8 @@ PASS: Lab files are mounted in the VM
 ## Troubleshooting
 
 - **`snap install multipass` says snapd is missing**
-  (non-Ubuntu Linux): install `snapd` first — see the
-  Snap Store docs for your distribution — then retry.
+  (non-Ubuntu Linux): install `snapd` first (see the
+  Snap Store docs for your distribution) then retry.
 - **`multipass launch` fails with a virtualization
   error:** on Windows, enable Virtual Machine Platform
   and reboot. On macOS, you need macOS 14 or later. On
@@ -227,4 +227,4 @@ PASS: Lab files are mounted in the VM
 
 ## Next
 
-[Lab 01 — Moving Around](../01-moving-around)
+[Lab 01: Moving Around](../01-moving-around)

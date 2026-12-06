@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Install Multipass, launch the `labbox` VM (Ubuntu 24.04,
 2 CPUs, 4 GB RAM, 20 GB disk), shell into it, and prove
@@ -54,4 +54,4 @@ You want `10 passed, 0 failed out of 10.`
 Full lab, with every step and the troubleshooting list:
 [lab README](../../labs/00-setup).
 
-Next: [Lab 01 — Moving Around](Lab-01-Moving-Around)
+Next: [Lab 01: Moving Around](Lab-01-Moving-Around)

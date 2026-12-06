@@ -1,7 +1,7 @@
 # Roadmap
 
 Planned follow-ups for Permission Denied. These are ideas,
-not promises — nothing here is built yet, and nothing here
+not promises, nothing here is built yet, and nothing here
 is a commitment to a date.
 
 ## Planned
@@ -11,10 +11,10 @@ is a commitment to a date.
   host-to-host reachability instead of only loopback vs.
   external address on one box.
 - **SSH hardening lab.** Key-only login, `sshd_config`
-  changes, `fail2ban` — the natural next step after Lab 02
+  changes, `fail2ban`, the natural next step after Lab 02
   (permissions) and Lab 05 (networking).
 - **LVM / disk lab.** Grow a disk, extend a logical volume,
-  move `/var` — the full disk story that Lab 01 and the
+  move `/var`, the full disk story that Lab 01 and the
   capstone only touch on.
 - **Log rotation lab.** `logrotate` configuration and a
   runaway log that fills the disk slowly, tying Lab 04

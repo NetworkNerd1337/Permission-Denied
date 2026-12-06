@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fix-it.sh — the capstone answer key.
+# fix-it.sh, the capstone answer key.
 #
 # Usage: sudo bash fix-it.sh [ROOT]
 # ROOT defaults to "" (the real filesystem). Applies the

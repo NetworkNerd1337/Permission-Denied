@@ -23,7 +23,7 @@ Launch it exactly like this (Lab 00 has the full steps):
 multipass launch 24.04 --name labbox --cpus 2 --memory 4G --disk 20G
 ```
 
-Pin `24.04` explicitly. Do not use the `lts` alias — as
+Pin `24.04` explicitly. Do not use the `lts` alias, as
 of late 2026 it resolves to Ubuntu 26.04, which is not
 what the labs were written against.
 
@@ -41,17 +41,17 @@ flowchart TB
     L --> U[users: ubuntu, alice, bob<br/>group: team]:::warn
 ```
 
-- **`hello.service`** — a tiny static web server on port
+- **`hello.service`**: a tiny static web server on port
   8080, serving `/srv/www`. Lab 04 breaks it and fixes
   it; Lab 05 makes it unreachable and finds why.
-- **`/srv/shared`** — the team folder, owned by group
+- **`/srv/shared`**: the team folder, owned by group
   `team`, mode `2770` with the setgid bit. Lab 02
   builds it; the capstone breaks it.
-- **Backup cron job** — `30 2 * * *` runs
+- **Backup cron job**: `30 2 * * *` runs
   `~/bin/backup.sh`, which tars `/srv/shared` into
   `~/backups/` and keeps the newest 7. Lab 06 builds
   it; the capstone removes it.
-- **Users** — `ubuntu` (you), `alice` and `bob` (the
+- **Users**: `ubuntu` (you), `alice` and `bob` (the
   team, created in Lab 02), all in group `team`.
 
 ## Key paths
@@ -77,7 +77,7 @@ bash tools/reset-box.sh
 ```
 
 Then re-run `labs/00-setup/check-env.sh`. All lab
-progress inside the VM is lost — that is the point of a
+progress inside the VM is lost; that is the point of a
 reset.
 
-Next: [Lab 00 — Setup](Lab-00-Setup)
+Next: [Lab 00: Setup](Lab-00-Setup)

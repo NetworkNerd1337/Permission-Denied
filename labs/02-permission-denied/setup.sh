@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# setup.sh — break the Lab 02 shared folder.
+# setup.sh, break the Lab 02 shared folder.
 #
 # Usage: sudo bash setup.sh [ROOT]
 # ROOT defaults to /srv.
 # Creates ROOT/shared owned by root:root, mode 700, with
-# a notes file inside — a folder nobody but root can use.
+# a notes file inside, a folder nobody but root can use.
 # Safe to re-run: it wipes and recreates the folder. It
 # does NOT create users or groups; the lab does that.
 set -euo pipefail

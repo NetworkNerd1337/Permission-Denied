@@ -1,4 +1,4 @@
-# Lab 03 — Processes
+# Lab 03: Processes
 
 ## Objective
 
@@ -6,7 +6,7 @@ Learn to see what is running on a Linux box, and to stop
 what should not be. You will find a runaway process with
 `ps` and `top`, stop it with `kill`, and learn the
 difference between asking a process to stop and forcing
-it — because the difference matters the first time you
+it, because the difference matters the first time you
 kill the wrong thing.
 
 All work in this lab happens **inside the VM**. Shell in
@@ -39,7 +39,7 @@ runaway process started, PID 1843
 ```
 
 The script starts `yes` in the background, throwing its
-output away. `yes` prints `y` forever — the simplest
+output away. `yes` prints `y` forever; the simplest
 possible runaway. It is doing no harm except eating one
 whole CPU. Your job is to find it and stop it.
 
@@ -61,12 +61,12 @@ root           1  0.0  0.1  23108  9980 ?        Ss   12:01   0:00 /sbin/init
 ```
 
 (The second line is whatever else is running on your
-box — the numbers will differ. The `yes` line is the one
+box, the numbers will differ. The `yes` line is the one
 that matters: ~99% CPU, state `R` for running.)
 
 Read the columns: user, PID, CPU %, memory %, state.
 `STAT` `R` means running right now; `S` means sleeping
-(waiting for something); `D` means stuck in disk I/O —
+(waiting for something); `D` means stuck in disk I/O,
 the state you never want to see for long.
 
 Find it by name instead:
@@ -83,7 +83,7 @@ Example output:
 ```
 
 `pgrep` prints matching PIDs. The `grep -v grep`
-removes the `grep` command itself from the results — a
+removes the `grep` command itself from the results; a
 small classic you will use constantly.
 
 ### 3. See it with `top`
@@ -117,7 +117,7 @@ runaway is gone
 ```
 
 `kill` with no flag sends `SIGTERM` (signal 15): a
-polite request — "please shut down cleanly." A
+polite request, "please shut down cleanly." A
 well-behaved process catches it, saves its work, and
 exits. `yes` just dies. Most of the time, `SIGTERM` is
 all you need, and it is what you should try first.
@@ -142,7 +142,7 @@ pgrep -x yes >/dev/null && echo "STILL running" || echo "runaway is gone"
 kernel ends the process immediately, no cleanup, no
 goodbye. It is the last resort: use it when `SIGTERM`
 fails, never as the first try, and never on a process
-you do not understand — killing the wrong PID with
+you do not understand, killing the wrong PID with
 `-KILL` is how you take down a database mid-write.
 
 The signals you will actually use:
@@ -152,7 +152,7 @@ The signals you will actually use:
 | `SIGTERM` | 15 | Please stop cleanly (default `kill`) |
 | `SIGKILL` | 9 | Stop now, no cleanup (last resort) |
 | `SIGINT` | 2 | What Ctrl+C sends |
-| `SIGHUP` | 1 | Terminal closed — many daemons reload config on it |
+| `SIGHUP` | 1 | Terminal closed, many daemons reload config on it |
 
 ### 6. Jobs: processes you started
 
@@ -172,7 +172,7 @@ Example output:
 
 `&` starts a job in the background. `jobs` lists your
 shell's jobs. `kill %1` kills job number 1 (not PID 1
-— `%1` is a job, `1` is a PID; confusing the two is a
+`%1` is a job, `1` is a PID; confusing the two is a
 rite of passage). `fg` brings a job to the foreground,
 Ctrl+Z suspends the foreground job, `bg` resumes it in
 the background.
@@ -191,7 +191,7 @@ the background.
 ## Troubleshooting
 
 - **`kill` says "No such process":** the PID is already
-  gone — maybe you killed it, or it exited. Run
+  gone, maybe you killed it, or it exited. Run
   `pgrep -a yes` again to see what is actually there.
 - **`pgrep` finds `yes` but `kill` does nothing:** you
   may be killing the wrong PID. `pgrep -a` shows the
@@ -206,4 +206,4 @@ the background.
 
 ## Next
 
-[Lab 04 — Services](../04-services)
+[Lab 04: Services](../04-services)

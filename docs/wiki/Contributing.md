@@ -23,7 +23,7 @@ better.
    teach it in the step or move the lab later.
 6. **Pin versions.** Multipass, the Ubuntu image, and any
    tool version a lab depends on must be pinned and
-   dated in the README and in `VERIFICATION.md`.
+   dated in the README.
 
 ## How to propose a change
 

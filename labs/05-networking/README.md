@@ -1,9 +1,9 @@
-# Lab 05 — Networking
+# Lab 05: Networking
 
 ## Objective
 
 Learn to diagnose a network problem by layer. The
-service is running — Lab 04 proved it — but from your
+service is running (Lab 04 proved it) but from your
 laptop you cannot reach it. Something between "the
 process is up" and "the page loads" is lying. Your job
 is to find which layer, using `ip`, `ss`, `curl`, DNS,
@@ -52,15 +52,15 @@ curl -s -o /dev/null -w "%{http_code}\n" --max-time 3 http://<vm-ip>:8080/
 ```
 
 Use the VM's IPv4 address from `multipass list`. You
-will get `000` — no answer at all. (If you get `200`,
-the break did not take — re-run `break.sh`.)
+will get `000`, no answer at all. (If you get `200`,
+the break did not take, re-run `break.sh`.)
 
 `000` is `curl`'s way of saying "I never got a
 response." It does not tell you why. Guessing why is
 how you waste an afternoon. Instead, diagnose by layer,
 from the bottom up.
 
-### 3. Layer 1 — is the process running?
+### 3. Layer 1, is the process running?
 
 Inside the VM:
 
@@ -77,9 +77,9 @@ active
 ```
 
 The service is up. So the fault is not "the service
-is down" — Lab 04's problem. Move up a layer.
+is down", Lab 04's problem. Move up a layer.
 
-### 4. Layer 2 — is it listening, and on what address?
+### 4. Layer 2, is it listening, and on what address?
 
 ```bash
 sudo ss -tlnp | grep 8080
@@ -93,25 +93,25 @@ LISTEN 0 5 127.0.0.1:8080 0.0.0.0:* users:(("python3",pid=8123,fd=3))
 
 Read this line carefully:
 
-- `LISTEN` — the process is accepting connections on
+- `LISTEN`: the process is accepting connections on
   this port.
-- `127.0.0.1:8080` — **only on loopback.** This is the
+- `127.0.0.1:8080`: **only on loopback.** This is the
   first fault. A service bound to `127.0.0.1` answers
   only connections from the same machine. Connections
   from your laptop arrive on the VM's real address
   (10.160.44.12, or whatever yours is), and nothing is
   listening there.
 - If it said `0.0.0.0:8080`, it would answer on every
-  interface — which is what the fixed unit file in Lab
+  interface, which is what the fixed unit file in Lab
   04 does.
 
 `ss` is the modern replacement for `netstat`. The flags:
 `-t` TCP, `-l` listening, `-n` numeric (no name
 lookups), `-p` show the process. Learn this one command
-— it answers "is anything listening on this port" in
+it answers "is anything listening on this port" in
 one line.
 
-### 5. Layer 3 — does it answer locally?
+### 5. Layer 3, does it answer locally?
 
 ```bash
 curl -s -o /dev/null -w "127.0.0.1:8080 -> HTTP %{http_code}\n" http://127.0.0.1:8080/
@@ -129,11 +129,11 @@ Example output:
 ```
 
 Local: 200. On the VM's own address: nothing. That
-confirms the bind fault — the service works, but only
+confirms the bind fault; the service works, but only
 for itself. This is the single most common "it works on
 the box but not from my laptop" cause there is.
 
-### 6. Layer 4 — what does the firewall say?
+### 6. Layer 4; what does the firewall say?
 
 Even with the bind fixed, the firewall could still
 block you. Check it:
@@ -158,8 +158,8 @@ To                         Action      From
 There is the second fault: an explicit `DENY` on
 `8080/tcp`. `ufw` (Uncomplicated Firewall) is Ubuntu's
 frontend for the kernel firewall. Its default here is
-`deny (incoming)` — nothing gets in unless a rule
-allows it — and on top of that, this box has an
+`deny (incoming)` (nothing gets in unless a rule
+allows it) and on top of that, this box has an
 explicit deny for the port.
 
 Check the whole picture at once with the lab's layer
@@ -172,7 +172,7 @@ sudo bash ~/permission-denied/labs/05-networking/check-layers.sh
 It prints the same six layers you just worked through,
 in order, and changes nothing.
 
-### 7. Layer 5 — does the name resolve?
+### 7. Layer 5, does the name resolve?
 
 One more layer, and the one people blame first and
 check last:
@@ -188,13 +188,13 @@ Example output:
 ping: hello.labbox: Name or service not known
 ```
 
-`hello.labbox` is not a real hostname — there is no DNS
+`hello.labbox` is not a real hostname; there is no DNS
 record for it, and no entry in `/etc/hosts`. That is a
 red herring for this lab: you reached the box fine by
 IP address, so DNS is not the fault here. But note the
 pattern: when a *name* fails and the *IP* works, the
 fault is DNS, not the service. `getent hosts <name>`
-is the test — it asks the system's name resolver
+is the test, it asks the system's name resolver
 directly, without `curl` or a browser in the way.
 
 ### 8. Fix both faults
@@ -216,7 +216,7 @@ sudo ufw delete deny 8080/tcp
 sudo ufw allow 8080/tcp
 ```
 
-### 9. Prove it — from the laptop
+### 9. Prove it, from the laptop
 
 ```bash
 sudo ss -tlnp | grep 8080
@@ -228,7 +228,7 @@ Example output:
 LISTEN 0 5 0.0.0.0:8080 0.0.0.0:* users:(("python3",pid=8123,fd=3))
 ```
 
-`0.0.0.0:8080` — listening on every interface now.
+`0.0.0.0:8080`, listening on every interface now.
 From your laptop:
 
 ```bash
@@ -249,17 +249,17 @@ fixed.
 When "I can't reach it" happens again, work down this
 list in order and stop at the first layer that fails:
 
-1. **Process** — `systemctl is-active` / `pgrep`.
+1. **Process**: `systemctl is-active` / `pgrep`.
    Is it running at all?
-2. **Listen** — `ss -tlnp`. Is it listening, and on
+2. **Listen**: `ss -tlnp`. Is it listening, and on
    which address? (`127.0.0.1` vs `0.0.0.0`.)
-3. **Local** — `curl http://127.0.0.1:PORT/`. Does it
+3. **Local**: `curl http://127.0.0.1:PORT/`. Does it
    answer itself?
-4. **Remote** — `curl http://<vm-ip>:PORT/`. Does it
+4. **Remote**: `curl http://<vm-ip>:PORT/`. Does it
    answer on its real address?
-5. **Firewall** — `sudo ufw status`. Is something
+5. **Firewall**: `sudo ufw status`. Is something
    denying the port?
-6. **DNS** — `getent hosts <name>`. Does the name
+6. **DNS**: `getent hosts <name>`. Does the name
    resolve? (Only if you are using a name.)
 
 ## Check your work
@@ -279,7 +279,7 @@ list in order and stop at the first layer that fails:
 
 - **Still `000` from the laptop after the fix:** did
   you `daemon-reload` and `restart`? `ss` shows the
-  truth — if it still says `127.0.0.1:8080`, the old
+  truth, if it still says `127.0.0.1:8080`, the old
   unit is still loaded.
 - **`ufw delete deny 8080/tcp` says the rule does not
   exist:** the rule may be numbered, or already
@@ -288,11 +288,11 @@ list in order and stop at the first layer that fails:
 - **`curl` to the VM IP works from the VM but not from
   the laptop:** that is a host-side firewall or
   Multipass networking issue, not the VM's. Check the
-  VM's address with `multipass list` — Multipass
+  VM's address with `multipass list`, Multipass
   assigns a new address if the VM restarts.
 - **You want the broken state back:** re-run
   `break.sh`.
 
 ## Next
 
-[Lab 06 — Scripting and Automation](../06-scripting-and-automation)
+[Lab 06: Scripting and Automation](../06-scripting-and-automation)

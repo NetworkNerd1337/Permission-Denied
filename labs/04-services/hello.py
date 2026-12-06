@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""hello.py — the tiny static web server for the labs.
+"""hello.py, the tiny static web server for the labs.
 
 Serves one directory over HTTP. Used by hello.service
 (Lab 04) and diagnosed in Lab 05.
@@ -7,7 +7,7 @@ Serves one directory over HTTP. Used by hello.service
 Usage: hello.py <directory> <port> [bind-address]
   directory defaults to /srv/www, port to 8080, and the
   bind address to 127.0.0.1 (loopback only). Pass 0.0.0.0
-  to answer on every interface — see Lab 05 for why that
+  to answer on every interface, see Lab 05 for why that
   choice matters.
 """
 

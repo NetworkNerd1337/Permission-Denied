@@ -1,4 +1,4 @@
-# Lab 01 — Moving Around
+# Lab 01: Moving Around
 
 Learn to move around a Linux filesystem with confidence:
 where you are, what is in a directory, how to create,
@@ -15,7 +15,7 @@ labbox`).
 bash ~/permission-denied/labs/01-moving-around/setup.sh
 ```
 
-That creates `~/field-notes` — a small tree with a lost
+That creates `~/field-notes`, a small tree with a lost
 file (`q4-budget.csv`) and a 5 MB disk hog (`old/big.bin`).
 
 ## The commands
@@ -40,11 +40,11 @@ find ~/field-notes -type f -size +1M                 # files bigger than 1 MB
 - `>` replaces a file. `>>` appends. You will feel the
   difference exactly once, and then never forget it.
 - `rm` has no trash can. Read the path twice.
-- `du -h ... | sort -h` ranks directories by size — how
+- `du -h ... | sort -h` ranks directories by size, how
   you find a disk hog. The capstone's disk-full fault
   depends on this.
 
 Full lab, with expected output for every step:
 [lab README](../../labs/01-moving-around).
 
-Next: [Lab 02 — Permission Denied](Lab-02-Permission-Denied)
+Next: [Lab 02: Permission Denied](Lab-02-Permission-Denied)

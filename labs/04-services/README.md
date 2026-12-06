@@ -1,4 +1,4 @@
-# Lab 04 — Services
+# Lab 04: Services
 
 ## Objective
 
@@ -6,7 +6,7 @@ Learn how Linux runs things in the background with
 systemd: read a service's status, find why it will not
 start, fix it, and make it survive a reboot. The service
 in this lab is broken in the most common way a service
-breaks — it points at a file that is not there — and the
+breaks (it points at a file that is not there) and the
 whole lab is learning where to look for that fact.
 
 All work in this lab happens **inside the VM**. Shell in
@@ -28,7 +28,7 @@ multipass shell labbox
 
 The box has a tiny demo web service: `hello.service`,
 a static page served on port 8080. Its unit file is
-already on the box? No — it is in the repo. Copy it
+already on the box? No; it is in the repo. Copy it
 into place and try to start it:
 
 ```bash
@@ -53,12 +53,12 @@ Example output:
 
 Read it carefully:
 
-- `Active: failed (Result: exit-code)` — the service
+- `Active: failed (Result: exit-code)`: the service
   is down, and it exited with an error code.
-- `code=exited, status=2` — the process exited with
+- `code=exited, status=2`: the process exited with
   status 2, which for Python means "I could not even
   start" (a missing file, a bad argument).
-- `Duration: 41ms` — it died almost immediately. A
+- `Duration: 41ms`: it died almost immediately. A
   service that dies in milliseconds did not fail under
   load; it failed to start at all.
 
@@ -122,13 +122,13 @@ WantedBy=multi-user.target
 
 A unit file has three sections:
 
-- `[Unit]` — what it is, and what it starts after.
-- `[Service]` — how to run it. `ExecStart` is the
+- `[Unit]`: what it is, and what it starts after.
+- `[Service]`: how to run it. `ExecStart` is the
   command. `Type=simple` means "the process you start
   *is* the service."
-- `[Install]` — `WantedBy=multi-user.target` means
+- `[Install]`: `WantedBy=multi-user.target` means
   "start this at boot, once the system reaches
-  multi-user mode" — but only once it is *enabled*.
+  multi-user mode", but only once it is *enabled*.
 
 The fault is the `ExecStart` path. The script lives in
 the repo, not at `/srv/www/hello.py`. It was never
@@ -177,7 +177,7 @@ Two changes from the broken version: the `ExecStart`
 path now points at the installed script, and
 `Restart=on-failure` tells systemd to try again if the
 process dies later. (The `0.0.0.0` at the end is the
-bind address — what it means is Lab 05's whole lesson.
+bind address, what it means is Lab 05's whole lesson.
 For now: it makes the service answer on the VM's real
 address, not only on loopback.)
 
@@ -200,13 +200,13 @@ Example output:
         CPU: 12ms
 ```
 
-(Note the `Loaded` line still says `disabled` — the
+(Note the `Loaded` line still says `disabled`; the
 service is running now, but it would not start at boot
 yet. `enable` is the next command.)
 
 `daemon-reload` is mandatory after editing a unit file:
 systemd reads unit files once and caches them. Editing
-the file without reloading changes nothing — a classic
+the file without reloading changes nothing; a classic
 "but I fixed it!" mistake.
 
 Now make it survive a reboot:
@@ -256,7 +256,7 @@ Example output:
 - [ ] `systemctl is-enabled hello.service` prints
       `enabled`.
 - [ ] You can explain, from the journal, why the
-      original unit failed — in one sentence.
+      original unit failed, in one sentence.
 - [ ] You know the difference between `start` and
       `enable`, and when to run `daemon-reload`.
 
@@ -265,7 +265,7 @@ Example output:
 - **Still `failed` after the fix:** did you run
   `daemon-reload`? Did you copy the *fixed* unit file
   over the broken one? `systemctl status` shows the
-  loaded path — check it matches.
+  loaded path, check it matches.
 - **`curl` says connection refused:** the service is
   not listening. `systemctl status` first, then
   `journalctl -u hello.service -n 20`. The answer is
@@ -280,4 +280,4 @@ Example output:
 
 ## Next
 
-[Lab 05 — Networking](../05-networking)
+[Lab 05: Networking](../05-networking)
