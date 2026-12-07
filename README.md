@@ -86,6 +86,14 @@ labs in order. The wiki (same content, arranged as a
 reading path) is at
 [github.com/NetworkNerd1337/Permission-Denied/wiki](https://github.com/NetworkNerd1337/Permission-Denied/wiki).
 
+## Answers
+
+**Spoiler warning.** `labs/capstone/fix-it.sh` is the capstone answer key: it applies the fixes for all five faults that `break-it.sh` injects. Lab 04 also ships `labs/04-services/hello.service.fixed`, the repaired unit file the lab has you install.
+
+Nothing else has an answer script. `tools/reset-box.sh` only puts the box back to its starting state, so it is safe to run. Each lab's README walks through its own steps, so reading ahead in a lab can give those away too.
+
+Try each lab on your own first. Using these when you are truly stuck is fine.
+
 ## The series
 
 This is one of six labs in the Infrastructure Fundamentals Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.
