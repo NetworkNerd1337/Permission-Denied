@@ -37,7 +37,7 @@ created /srv/shared (owner root, mode 700) with notes.txt inside (owner root, mo
 
 That is the whole fault, in one line: a shared folder
 owned by `root`, readable only by `root`. Nobody else on
-the box can use it; which is exactly the ticket you are
+the box can use it, which is exactly the ticket you are
 about to get: *"I can't open the team folder."*
 
 ### 2. Read the permissions
@@ -104,7 +104,7 @@ drwx------ root root shared
 
 `namei -l` shows every component of the path. A folder
 can have perfect permissions and still be unreachable if
-one of its parents does not allow traversal; that is the
+one of its parents does not allow traversal. That is the
 most common "but I fixed the permissions!" mistake there
 is. Here the parents are fine; the fault is the folder
 itself.
@@ -121,7 +121,7 @@ sudo useradd -m -s /bin/bash bob
 ```
 
 (`-m` creates the home directory; `-s` sets the shell.
-No passwords are set; these are lab accounts, and they
+No passwords are set. These are lab accounts, and they
 log in with `sudo -u` below, not with passwords.)
 
 Check what you made:
@@ -297,7 +297,7 @@ User ubuntu may run the following commands on labbox:
     (ALL : ALL) ALL
 ```
 
-That is full `sudo`; the Multipass default. It is
+That is full `sudo`. The Multipass default. It is
 convenient and dangerous in equal measure: `sudo rm -rf
 /srv/shared` would have deleted the folder you just
 fixed, no questions asked. The rule for the rest of the

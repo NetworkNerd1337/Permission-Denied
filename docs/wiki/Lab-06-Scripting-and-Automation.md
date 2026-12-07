@@ -3,7 +3,7 @@
 Write a small script that does something useful on its
 own, make it executable, schedule it with `cron`, and
 prove it ran. A backup that nobody has ever tested is
-not a backup, it is a hope.
+not a backup; it is a hope.
 
 All work happens **inside the VM** (`multipass shell
 labbox`).
@@ -65,7 +65,7 @@ crontab -l
 ```
 
 `30 2 * * *` is 02:30 every day. The `>>` appends the
-script's output to `backup.log`; a cron job that logs
+script's output to `backup.log`. A cron job that logs
 nowhere is a cron job you cannot debug.
 
 Prove the schedule works without waiting until 02:30:

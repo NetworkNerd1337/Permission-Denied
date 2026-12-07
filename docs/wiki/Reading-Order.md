@@ -1,7 +1,7 @@
 # Reading Order
 
 The labs build on each other. Go in order the first time
-through, each lab assumes the box is in the state the
+through. Each lab assumes the box is in the state the
 previous lab left it in.
 
 1. [The Reference Box](The-Reference-Box): the one VM

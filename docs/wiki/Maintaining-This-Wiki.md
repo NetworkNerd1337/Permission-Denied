@@ -4,7 +4,7 @@
 
 The wiki pages live in the repository under `docs/wiki/`.
 They are the source of truth. The GitHub wiki is a
-mirror, it is published from `docs/wiki/` by the
+mirror. It is published from `docs/wiki/` by the
 Publish Wiki workflow (`.github/workflows/wiki.yml`) on
 every push to `main` that touches `docs/wiki/**`, and on
 manual dispatch.

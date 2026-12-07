@@ -6,7 +6,7 @@ Learn to move around a Linux filesystem with confidence:
 where you are, what is in a directory, how to create,
 copy, move and delete files, how to chain commands with
 pipes, and how to find a file you have lost. You will also
-learn how to see where the disk went; the skill the
+learn how to see where the disk went. The skill the
 capstone's disk-full fault depends on.
 
 All work in this lab happens **inside the VM**. Shell in
@@ -97,7 +97,7 @@ pwd
 
 `cd` with no argument takes you home. `cd -` takes you
 back to where you just were. `cd ..` goes up one level.
-There is no "back" button in a terminal; these three
+There is no "back" button in a terminal. These three
 are it.
 
 ### 4. Create, copy, move, delete
@@ -201,7 +201,7 @@ Filesystem      Size  Used Avail Use% Mounted on
   The VM's root disk is 20 GB.
 - `du -sh` shows how big one directory is.
 - `du -h ... | sort -h` ranks subdirectories by size.
-  `old` is the hog here; it holds `big.bin`, a 5 MB
+  `old` is the hog here. It holds `big.bin`, a 5 MB
   file. In the capstone, a runaway log does the same
   thing at a much bigger scale, and this is how you
   find it.

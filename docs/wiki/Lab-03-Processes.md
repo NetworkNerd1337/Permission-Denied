@@ -15,7 +15,7 @@ labbox`).
 bash ~/permission-denied/labs/03-processes/runaway.sh start
 ```
 
-That starts `yes` in the background; one whole CPU,
+That starts `yes` in the background: one whole CPU,
 doing nothing useful.
 
 ## Find it

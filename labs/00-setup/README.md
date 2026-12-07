@@ -62,7 +62,7 @@ multipass find
 ```
 
 You will see a table like this (image versions change
-over time, the release names are what matter):
+over time; the release names are what matter):
 
 ```
 Image             Aliases                     Version          Description
@@ -170,7 +170,7 @@ for example:
 multipass transfer labs/04-services/hello.py labbox:/tmp/hello.py
 ```
 
-The mount is the main path; the labs assume it.
+The mount is the main path. The labs assume it.
 
 ### 6. Prove it works
 

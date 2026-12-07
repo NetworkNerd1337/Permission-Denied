@@ -39,7 +39,7 @@ runaway process started, PID 1843
 ```
 
 The script starts `yes` in the background, throwing its
-output away. `yes` prints `y` forever; the simplest
+output away. `yes` prints `y` forever. The simplest
 possible runaway. It is doing no harm except eating one
 whole CPU. Your job is to find it and stop it.
 
@@ -61,7 +61,7 @@ root           1  0.0  0.1  23108  9980 ?        Ss   12:01   0:00 /sbin/init
 ```
 
 (The second line is whatever else is running on your
-box, the numbers will differ. The `yes` line is the one
+box. The numbers will differ. The `yes` line is the one
 that matters: ~99% CPU, state `R` for running.)
 
 Read the columns: user, PID, CPU %, memory %, state.

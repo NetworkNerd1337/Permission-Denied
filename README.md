@@ -7,7 +7,7 @@ real Linux box on purpose, and fixing it.
 > what runs on it. You learn Linux the way you
 > learn anything that matters: inside a real system, with
 > real breakage, where the wrong command has consequences
-> you can see: and undo.
+> you can see, and undo.
 
 [![Labs](https://img.shields.io/badge/labs-8-brightgreen)](https://github.com/NetworkNerd1337/Permission-Denied)
 [![Cost](https://img.shields.io/badge/cost-%240-blue)](https://github.com/NetworkNerd1337/Permission-Denied)
@@ -30,7 +30,7 @@ laptop. Two CPUs, 4 GB of RAM, a 20 GB disk. One box,
 progressively broken and fixed.
 
 Why a VM and not a container: the labs need real systemd,
-real services, and real kernel behaviour; a service that
+real services, and real kernel behaviour. A service that
 will not start, a firewall rule, a disk that fills up.
 Docker fakes or blocks all of that. A VM does not.
 

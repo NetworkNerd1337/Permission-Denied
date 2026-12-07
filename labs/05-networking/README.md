@@ -129,11 +129,11 @@ Example output:
 ```
 
 Local: 200. On the VM's own address: nothing. That
-confirms the bind fault; the service works, but only
+confirms the bind fault. The service works, but only
 for itself. This is the single most common "it works on
 the box but not from my laptop" cause there is.
 
-### 6. Layer 4; what does the firewall say?
+### 6. Layer 4: what does the firewall say?
 
 Even with the bind fixed, the firewall could still
 block you. Check it:
@@ -188,13 +188,13 @@ Example output:
 ping: hello.labbox: Name or service not known
 ```
 
-`hello.labbox` is not a real hostname; there is no DNS
+`hello.labbox` is not a real hostname. There is no DNS
 record for it, and no entry in `/etc/hosts`. That is a
 red herring for this lab: you reached the box fine by
 IP address, so DNS is not the fault here. But note the
 pattern: when a *name* fails and the *IP* works, the
 fault is DNS, not the service. `getent hosts <name>`
-is the test, it asks the system's name resolver
+is the test. It asks the system's name resolver
 directly, without `curl` or a browser in the way.
 
 ### 8. Fix both faults

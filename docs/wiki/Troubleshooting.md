@@ -87,7 +87,7 @@ fault the labs deliberately create.
 - **The backup job never runs:** check the log at
   `~/backups/backup.log` first. Then check the cron
   daemon is running: `systemctl status cron`. Then
-  check the path in the crontab line; a relative path
+  check the path in the crontab line. A relative path
   is the usual cause.
 - **The proof job never fires:** cron runs on minute
   boundaries. `sleep 75` covers one boundary, but if

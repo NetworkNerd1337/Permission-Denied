@@ -5,7 +5,7 @@
 Write a small script that does something useful on its
 own, make it executable, schedule it with `cron`, and
 prove it ran. A backup that nobody has ever tested is
-not a backup, it is a hope. This lab is where you stop
+not a backup. It is a hope. This lab is where you stop
 hoping.
 
 All work in this lab happens **inside the VM**. Shell in
@@ -169,7 +169,7 @@ Read the schedule field by field:
 ```
 
 So `30 2 * * *` is 02:30 every day. The `>>` appends
-the script's output to `backup.log`; a cron job that
+the script's output to `backup.log`. A cron job that
 logs nowhere is a cron job you cannot debug. `2>&1`
 sends errors to the same log.
 
@@ -246,7 +246,7 @@ capstone breaks one of them:
 - **The backup job never runs:** check the log at
   `~/backups/backup.log` first. Then check the cron
   daemon is running: `systemctl status cron`. Then
-  check the path in the crontab line; a relative path
+  check the path in the crontab line. A relative path
   is the usual cause.
 - **The proof job never fires:** cron runs on minute
   boundaries. `sleep 75` covers one boundary, but if

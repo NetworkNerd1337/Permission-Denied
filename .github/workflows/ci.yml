@@ -130,7 +130,7 @@ jobs:
           sudo systemctl start hello.service
           test "$(systemctl is-active hello.service)" = "active"
           # systemctl start returns as soon as the process is
-          # forked, the README teaches a sleep before
+          # forked. The README teaches a sleep before
           # checking, and the drill waits for the port the
           # same way instead of curling into a not-yet-bound
           # socket.

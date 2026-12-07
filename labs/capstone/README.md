@@ -76,7 +76,7 @@ suggestions from experience:
   that proved the fault. "I think I fixed it" is not
   a fix; a command that prints the right answer is.
 
-If you get stuck, `fix-it.sh` is the answer key; it
+If you get stuck, `fix-it.sh` is the answer key. It
 applies the five fixes. Try it yourself first; the
 point of the capstone is the diagnosing, not the
 typing.
@@ -119,7 +119,7 @@ one that hides the mistakes.
       returns `200`.
 - [ ] `sudo -u alice cat /srv/shared/notes.txt` works.
 - [ ] `crontab -l` shows the 02:30 backup job.
-- [ ] The incident report is filled in; all five
+- [ ] The incident report is filled in, all five
       faults, each with a cause and a fix.
 - [ ] You can explain, without notes, how you found
       each fault: which command, what it showed.
@@ -137,5 +137,5 @@ a broken Linux box ever is.
 ## Next
 
 You are done with the labs. What comes next is in the
-[Roadmap](../../ROADMAP.md): and, more importantly, in
+[Roadmap](../../ROADMAP.md), and, more importantly, in
 whatever box breaks next at work.
